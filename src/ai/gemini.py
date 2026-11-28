@@ -73,8 +73,9 @@ class GeminiAIProvider(BaseAIProvider):
 
         print(f"[Klipr AI] Calling Gemini API (model: {self.model}, image: {os.path.basename(image_path)}, size: {len(raw_bytes)/1024:.1f}KB, mime: {mime_type})...")
 
-        # System instruction separates extractor persona from user payload,
-        # and thinkingBudget: 0 disables hidden reasoning tokens for instant output.
+        # System instruction separates extractor persona from user payload.
+        # No thinkingConfig: accepted values differ per model and a wrong one is a
+        # 400 (gemini-3.5-flash-lite rejects thinkingBudget: 0).
         payload = {
             "systemInstruction": {
                 "parts": [
@@ -97,10 +98,7 @@ class GeminiAIProvider(BaseAIProvider):
                 }
             ],
             "generationConfig": {
-                "temperature": 0.0,
-                "thinkingConfig": {
-                    "thinkingBudget": 0
-                }
+                "temperature": 0.0
             }
         }
 
