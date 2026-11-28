@@ -107,7 +107,7 @@ class GeminiAIProvider(BaseAIProvider):
         headers = {
             "Content-Type": "application/json",
             "x-goog-api-key": self.api_key,
-            "User-Agent": "Klipr/1.2.8",
+            "User-Agent": "Klipr/1.2.9",
             "Connection": "keep-alive",
         }
 
