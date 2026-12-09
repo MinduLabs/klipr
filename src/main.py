@@ -12,6 +12,7 @@ from gi.repository import Gtk, GLib, Gio
 Gtk.Window.set_default_icon_name("klipr")
 
 import settings
+import update_checker
 from database import (
     init_db, add_item, get_history, get_favorites,
     delete_history_item, delete_favorite_item,
@@ -172,6 +173,27 @@ class ClipboardApp(Gtk.Application):
         # never delays the first frame, which is what made a cold start after
         # boot feel slow.
         GLib.timeout_add_seconds(5, self._sweep_image_cache)
+
+        # Check for newer releases in the background (skipped on Snap since
+        # snapd handles updates automatically).
+        if not is_snap:
+            GLib.timeout_add_seconds(5, self._check_for_updates)
+
+    def _check_for_updates(self):
+        try:
+            current_version = settings.get("version")
+            update_checker.check_for_update_async(
+                current_version,
+                self._on_update_available,
+            )
+        except Exception:
+            pass
+        return False  # one-shot
+
+    def _on_update_available(self, update_info):
+        if self.window:
+            self.window.set_update_available(update_info)
+        return False  # GLib.idle_add one-shot
 
     def _sweep_image_cache(self):
         try:

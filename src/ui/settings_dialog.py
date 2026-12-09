@@ -4,6 +4,7 @@ from gi.repository import Gtk, Gdk, Gio, GLib
 import os
 import settings
 import utils
+import update_checker
 
 
 
@@ -71,6 +72,15 @@ class SettingsView(Gtk.Box):
         self.app_desc.set_halign(Gtk.Align.START)
         self.app_desc.add_css_class("dim-label")
         about_text_box.append(self.app_desc)
+
+        self._update_url = update_checker.DOWNLOAD_PAGE_URL
+        self.update_badge_btn = Gtk.Button()
+        self.update_badge_btn.add_css_class("update-badge")
+        self.update_badge_btn.add_css_class("update-badge-settings")
+        self.update_badge_btn.set_halign(Gtk.Align.START)
+        self.update_badge_btn.set_visible(False)
+        self.update_badge_btn.connect("clicked", self._on_update_badge_clicked)
+        about_text_box.append(self.update_badge_btn)
         
         about_box.append(about_text_box)
         vbox.append(about_box)
@@ -586,6 +596,20 @@ class SettingsView(Gtk.Box):
         self.pending_settings["ocrProvider"] = "openai" if is_openai else "gemini"
         self.gemini_box.set_visible(not is_openai)
         self.openai_box.set_visible(is_openai)
+
+    def set_update_available(self, update_info):
+        """Show or hide the update available pill under the About version."""
+        if not update_info:
+            self.update_badge_btn.set_visible(False)
+            return
+        version = update_info.get("version", "")
+        self._update_url = update_info.get("url") or update_checker.DOWNLOAD_PAGE_URL
+        self.update_badge_btn.set_label(f"Update available · v{version} ↗")
+        self.update_badge_btn.set_tooltip_text("Open Klipr download page")
+        self.update_badge_btn.set_visible(True)
+
+    def _on_update_badge_clicked(self, button):
+        update_checker.open_download_page(self._update_url)
 
     def _refresh_ui(self):
         """Update all UI widgets to match self.pending_settings."""

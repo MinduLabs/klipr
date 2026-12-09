@@ -63,7 +63,7 @@ class OpenAIProvider(BaseAIProvider):
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {self.api_key}",
-                "User-Agent": "Klipr/1.2.9",
+                "User-Agent": "Klipr/1.2.10",
             },
             method="POST",
         )
