@@ -907,7 +907,7 @@ class ClipboardWindow(Gtk.ApplicationWindow):
                 try:
                     import subprocess
                     result = subprocess.run(
-                        ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"],
+                        utils.host_cmd(["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"]),
                         capture_output=True, text=True, timeout=2
                     )
                     resolved = "dark" if "dark" in result.stdout.lower() else "light"

@@ -1,5 +1,6 @@
 import ctypes
 import datetime
+import os
 
 _malloc_trim = None
 _malloc_trim_looked_up = False
@@ -73,3 +74,27 @@ def gnome_interface_settings():
     if schema is None or not schema.has_key("color-scheme"):
         return None
     return Gio.Settings.new_full(schema, None, None)
+
+
+def in_flatpak():
+    return bool(os.environ.get("FLATPAK_ID"))
+
+
+def host_cmd(argv):
+    """Run argv on the host when sandboxed by Flatpak.
+
+    Inside Flatpak, gsettings talks to the sandbox's own dconf, so a GNOME
+    custom keybinding or the desktop's color-scheme set there never reaches
+    the real session. flatpak-spawn --host runs the command outside instead.
+    deb and snap builds share the host's dconf and get argv unchanged.
+    """
+    if in_flatpak():
+        return ["flatpak-spawn", "--host", *argv]
+    return argv
+
+
+def launch_command():
+    """Command the host uses to start Klipr (autostart, shortcut fallback)."""
+    if in_flatpak():
+        return f"flatpak run {os.environ['FLATPAK_ID']}"
+    return "klipr"

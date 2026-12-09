@@ -1,0 +1,61 @@
+app-id: io.github.nguyenduc2309.klipr
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: klipr
+
+finish-args:
+  - --share=ipc
+  # main.py forces GDK_BACKEND=x11: clipboard capture needs XWayland on Wayland.
+  - --socket=x11
+  - --device=dri
+  # Optional AI OCR (OpenAI / Gemini) — off unless the user adds an API key.
+  - --share=network
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Global shortcut and color-scheme go through host gsettings (utils.host_cmd).
+  - --talk-name=org.freedesktop.Flatpak
+  - --filesystem=xdg-config/autostart:create
+  # Same data paths as the deb/snap builds, so history carries over.
+  - --filesystem=xdg-config/klipr:create
+  - --filesystem=xdg-data/klipr:create
+  - --filesystem=xdg-cache/klipr:create
+
+modules:
+  - name: pillow
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/f3/0d/d0d6dea55cd152ce3d6767bb38a8fc10e33796ba4ba210cbab9354b6d238/pillow-11.3.0.tar.gz
+        sha256: 3828ee7586cd0b2091b6209e5ad53e20d0649bbe87164a459d0676e035e8f523
+
+  - name: klipr
+    buildsystem: simple
+    build-commands:
+      - install -d /app/bin /app/share/klipr/ui /app/share/klipr/ai /app/share/klipr/assets
+      - install -m644 src/*.py src/*.css setting.json /app/share/klipr/
+      - install -m644 src/ui/*.py /app/share/klipr/ui/
+      - install -m644 src/ai/*.py /app/share/klipr/ai/
+      - install -m644 assets/logo.png assets/light_logo.png /app/share/klipr/assets/
+      - |
+        cat > /app/bin/klipr <<'LAUNCHER'
+        #!/bin/sh
+        cd /app/share/klipr
+        exec python3 main.py "$@"
+        LAUNCHER
+      - chmod +x /app/bin/klipr
+      # The app asks for icon "klipr"; only app-ID-named files get exported to the host.
+      - install -d /app/share/icons/hicolor/128x128/apps
+      - >-
+        python3 -c "from PIL import Image;
+        im = Image.open('assets/logo.png').resize((128, 128), Image.LANCZOS);
+        im.save('/app/share/icons/hicolor/128x128/apps/klipr.png');
+        im.save('/app/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png')"
+      - install -Dm644 packaging/klipr.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - desktop-file-edit --set-icon=${FLATPAK_ID} /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 packaging/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+    sources:
+      - type: dir
+        path: ..
+        skip: [.git, .venv, .flatpak-builder, build, parts, prime, stage, landing, '*.snap', '*.deb']

@@ -59,3 +59,7 @@ claude.md
 
 # Maintainer-only deploy notes (Snap Store, APT signing, Debian) — kept local
 docs/maintainer/
+
+# Flatpak build artifacts
+.flatpak-builder/
+*.flatpak

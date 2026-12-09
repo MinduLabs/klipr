@@ -12,6 +12,7 @@ from gi.repository import Gtk, GLib, Gio
 Gtk.Window.set_default_icon_name("klipr")
 
 import settings
+import utils
 from database import (
     init_db, add_item, get_history, get_favorites,
     delete_history_item, delete_favorite_item,
@@ -51,7 +52,7 @@ SHORTCUT_COMMAND = (
     f'sh -c "gdbus call --session --dest {APP_ID} '
     f'--object-path {OBJECT_PATH} '
     "--method org.gtk.Actions.Activate toggle-window '[]' '{}' "
-    '2>/dev/null || klipr --toggle"'
+    f'2>/dev/null || {utils.launch_command()} --toggle"'
 )
 
 
@@ -313,7 +314,7 @@ class ClipboardApp(Gtk.Application):
 
     def _ensure_shortcut_path(self):
         result = subprocess.run(
-            ["gsettings", "get", SHORTCUT_BASE, "custom-keybindings"],
+            utils.host_cmd(["gsettings", "get", SHORTCUT_BASE, "custom-keybindings"]),
             capture_output=True, text=True, timeout=3, check=True
         )
         existing_raw = result.stdout.strip()
@@ -331,13 +332,13 @@ class ClipboardApp(Gtk.Application):
         existing.append(SHORTCUT_PATH)
         new_list = "[" + ", ".join(f"'{p}'" for p in existing) + "]"
         subprocess.run(
-            ["gsettings", "set", SHORTCUT_BASE, "custom-keybindings", new_list],
+            utils.host_cmd(["gsettings", "set", SHORTCUT_BASE, "custom-keybindings", new_list]),
             capture_output=True, text=True, timeout=3, check=True
         )
 
     def _set_shortcut_property(self, key, value):
         subprocess.run(
-            ["gsettings", "set", f"{SHORTCUT_CUSTOM_BASE}:{SHORTCUT_PATH}", key, value],
+            utils.host_cmd(["gsettings", "set", f"{SHORTCUT_CUSTOM_BASE}:{SHORTCUT_PATH}", key, value]),
             capture_output=True, text=True, timeout=3, check=True
         )
 

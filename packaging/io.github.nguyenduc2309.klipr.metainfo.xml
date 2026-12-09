@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.nguyenduc2309.klipr</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Klipr</name>
+  <summary>Clipboard history manager</summary>
+  <developer id="io.github.nguyenduc2309">
+    <name>Nguyễn Đức</name>
+  </developer>
+  <description>
+    <p>
+      Klipr captures everything you copy — text, code, commands and screenshots —
+      and keeps it one shortcut away.
+    </p>
+    <ul>
+      <li>Instant fuzzy search across your clipboard history</li>
+      <li>Pinned favourites with custom names</li>
+      <li>Dark, light and system themes</li>
+      <li>System tray icon and a global shortcut</li>
+      <li>Optional text extraction from screenshots with your own AI API key</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.nguyenduc2309.klipr.desktop</launchable>
+  <url type="homepage">https://mindulabs.github.io/klipr/</url>
+  <url type="bugtracker">https://github.com/MinduLabs/klipr/issues</url>
+  <url type="vcs-browser">https://github.com/MinduLabs/klipr</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/MinduLabs/klipr/v1.2.8/assets/home_page.png</image>
+      <caption>Clipboard history</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MinduLabs/klipr/v1.2.8/assets/setting_page.png</image>
+      <caption>Settings</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f6f5f4</color>
+    <color type="primary" scheme_preference="dark">#241f31</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <releases>
+    <release version="1.2.8" date="2026-10-21"/>
+  </releases>
+</component>

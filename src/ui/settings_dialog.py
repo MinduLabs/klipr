@@ -726,11 +726,11 @@ class SettingsView(Gtk.Box):
         
         if enable and not self.autostart_initial_state:
             os.makedirs(autostart_dir, exist_ok=True)
-            desktop_content = """[Desktop Entry]
+            desktop_content = f"""[Desktop Entry]
 Type=Application
 Name=Klipr
 Comment=Clipboard history manager
-Exec=klipr --hidden
+Exec={utils.launch_command()} --hidden
 Icon=klipr
 Terminal=false
 Categories=Utility;
