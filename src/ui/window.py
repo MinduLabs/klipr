@@ -7,6 +7,7 @@ import threading
 from collections import OrderedDict
 import utils
 import settings
+import update_checker
 
 # Largest a history row ever draws an image; nothing above this is worth
 # decoding, let alone keeping resident.
@@ -83,6 +84,14 @@ class ClipboardWindow(Gtk.ApplicationWindow):
         self.title_label.set_xalign(0)
         self.title_label.add_css_class("app-title")
         brand_box.append(self.title_label)
+
+        self._update_url = update_checker.DOWNLOAD_PAGE_URL
+        self.btn_update = Gtk.Button()
+        self.btn_update.add_css_class("update-badge")
+        self.btn_update.set_valign(Gtk.Align.CENTER)
+        self.btn_update.set_visible(False)
+        self.btn_update.connect("clicked", self._on_update_badge_clicked)
+        brand_box.append(self.btn_update)
 
         self.btn_search = Gtk.ToggleButton(icon_name="system-search-symbolic")
         self.btn_search.set_tooltip_text("Search")
@@ -352,6 +361,29 @@ class ClipboardWindow(Gtk.ApplicationWindow):
              
         # Re-apply theme in case it changed
         self.load_css()
+
+    # ── Update Badge ────────────────────────────────────────────────
+
+    def set_update_available(self, update_info):
+        """Show the update badge in the header and Settings About section."""
+        if not update_info:
+            self.btn_update.set_visible(False)
+            if self.settings_view:
+                self.settings_view.set_update_available(None)
+            return
+
+        version = update_info.get("version", "")
+        self._update_url = update_info.get("url") or update_checker.DOWNLOAD_PAGE_URL
+        self.btn_update.set_label(f"↑ v{version}")
+        self.btn_update.set_tooltip_text(
+            f"Update available (v{version}) — Open download page"
+        )
+        self.btn_update.set_visible(True)
+        if self.settings_view:
+            self.settings_view.set_update_available(update_info)
+
+    def _on_update_badge_clicked(self, button):
+        update_checker.open_download_page(self._update_url)
 
     # ── Toast ───────────────────────────────────────────────────────
 

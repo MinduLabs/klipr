@@ -15,6 +15,18 @@ window overlay>box {
   color: #1E293B;
 }
 
+button.update-badge {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #2563EB;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+}
+
+button.update-badge:hover {
+  background-color: rgba(59, 130, 246, 0.22);
+  border-color: rgba(37, 99, 235, 0.55);
+  color: #1D4ED8;
+}
+
 entry {
   background-color: #FFFFFF;
   color: #1E293B;
