@@ -8,36 +8,36 @@ Codename: stable
 Architectures: all
 Components: main
 Description: Klipr clipboard manager APT repository
-Date: Wed, 21 Oct 2026 07:38:11 +0000
+Date: Tue, 01 Dec 2026 02:52:37 +0000
 MD5Sum:
- d2d30ddae585727ff7d86833da6551e4              184 Release
- 1c0037f622e12a681c99aa0199cf5052              600 main/binary-all/Packages
- 671b0b034f6e4d516982f7a6b1fa1404              440 main/binary-all/Packages.gz
+ 865fcb8d99ec14cc1f23c148e2e18c81              184 Release
+ 1e9a7ad0e3edeadcd3142d885034c7c2              600 main/binary-all/Packages
+ 6fb4d412bae957e3d2ae1fca1d762e78              442 main/binary-all/Packages.gz
 SHA1:
- 2cf8489b36a6cf80963126df99def28e42fe6e69              184 Release
- eed6ba34bbeb72b30e6bffe601f3eba106f6d191              600 main/binary-all/Packages
- e304096bf76289ba7d2c85746a7b6028f0aea4f6              440 main/binary-all/Packages.gz
+ b9ab31f7b53deae0e16c55c8f34751ed61a71830              184 Release
+ 06776a9ec2ab7427e30c9302f043e7ad45830abb              600 main/binary-all/Packages
+ e60b21497ba580303d3e821c8047c6e1fc474ef9              442 main/binary-all/Packages.gz
 SHA256:
- ef11555c9cb67e912709f7e9464055d8c7dcc1462624857d78209f8069806726              184 Release
- d3081934b896df99d1b11d4948fb689d80aff5e7f15c870df4414d2977389b96              600 main/binary-all/Packages
- 2825ea690879b065c5d649426547e6085225469a2786404ee4db7abff0f54f79              440 main/binary-all/Packages.gz
+ 1ccb240afd35c9d1cc541d66412bd6733e4c583adab7a0db3775d7993d20816d              184 Release
+ f438bdc19ecd731d0166f6f88fe8cd610131dcb3bd35969d8d5d1215b9ff6c7e              600 main/binary-all/Packages
+ 0440e269db61c481fead3a2864b971e258941dcfcdcec87c46c2ed02d71a889a              442 main/binary-all/Packages.gz
 SHA512:
- d4089c9bd807be4d09110567cc3f690eee78b7b987702ca992845041896af2ec24bd2a49fe6dce8c908c6d092a97c7a66ee45d8c43aca06f3e065cd0fba902d1              184 Release
- 953d932848ee52ef301a51634c44ca1b81d77a75b4ad69674a8ae4d8705a8b551a7fd9ebf8a0a7b80f9c895bc91351efbc91ceb987d3d7f6b2ce87904942504d              600 main/binary-all/Packages
- 5055e334bcd1b173576b3fd6e7760b923854297de8dc90bdb759926fdd4c225ca5d82c88adffeb699261aecb2ec51902015569ef0bc4327fc26eb15b2fab0291              440 main/binary-all/Packages.gz
+ e3e49b1e19dcd9fb86cbf5f632821e8d75e2abefcb8bae8a589766004028165e91c6ad78cde1b2db05ec183b01bd7da5b8b3e0727c3b069bf6a284085c76a608              184 Release
+ b0f71469439481776a3e6374e44b445a56beb03a85d75bbfc7ab2f39f7cf950433d0463bd082ef8e8f7a2055da622f8e0899656ee0f96b1dac308c77235121dd              600 main/binary-all/Packages
+ c67dcb3bd15d685b0800d352bfc17aa5359eae22d75303ac28432b0a160b6d40cf6f99b2a3b86c9eb7d9aa28a000cadc56044216231d2ed88f3d4ebc5528d4cb              442 main/binary-all/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEEQZ1TRZPrEc6JL76epLVvn91DPMFAmrYa+MACgkQepLVvn91
-DPP6EBAAtog1GfYfHxx6BG+8btJqO5/wZQwdOfLTOUbzbKTnLbkolyxGPRy+OhZR
-4VgEGkIqzyguQ4VBH+sF39f4BeycETgw4/rKwB0N06hLRsh0EcK6B7CUo2zCBqAd
-E2QV+Pfgk4bZahksUgATIELGXQUUZFocnLPT/yhaBg9Gjq40MPyJg+Rdm9+QK4xp
-wbuXrJMwcg7jXCwh60xlO6zPrRSku+Tzgv8xBSkMPsvo4OkXqVhvKJBB6ek2SL5y
-Qe/Sz3puUjW71xjw3H+6e1zXrF55+yOyWqHZk2qD8eVWVN58ZEbB7jnB5J8oAQG5
-/Cu6gMKWEH8/h4Y8yb95rikfgqs1spIpVemphDgGTrDbcGpxOpLsBP9OWUBeKtu5
-6jLkAXrrYM/IflRxtYmKV7xZ7tiEGpV5JUj0GQPNfag3hubWyIiO2yx/NXuiIU2k
-W+zxSNlSvhSAiEycPXRk9KS7YVglzE5x2J3KRye5m7h//Q+vSOIH/4qpeCMP37Mq
-JhERpccIEaOdSUGlx2KybJY05yVcOTlzO5e6Mif2yHO1mKnjAuRCVAThhA8FUmTC
-G4hb3A3yqeVZnZnoqZ7B7IjEg2+jAJUhg54ABtOEjMd22DbOOhRiWTsYacxQK8xb
-IS/9yZIjuLOwd+YoqnpJv2pEnT5duqbVS6ZsBriU/OTEt8ZsbJw=
-=fVAB
+iQIzBAEBCgAdFiEEEQZ1TRZPrEc6JL76epLVvn91DPMFAmsONnUACgkQepLVvn91
+DPMapg//eeDYbsx6vRt2RWq/8BFd7V+wWGubeBMZuKvfC+qZIqVcUXXhtqVzqAQb
+00v294O28JjVbyKmFOrSgIS1erYxBXEojpbAuJ/WwkL/Slb1cnKcvVz33RZeaWdm
+6lu2cTkyd+0FvYfGR2uN+46awioD5Prt52mg4r0uHAjWwMYFnt/12ZCp7oYn0Ses
+1Gx1QtYWF2xTJr+qq5ZZoCFuQMGD9VFaNWCsSRsHhRa9cxtydXesOR2QaNM5x/8y
+mSWLpaRoqStfVQ1YDCO/yqNpMXtfkPzYPIk6tkdq8kFh2OB6lM1mGNV2AE1FpErx
+H2qkrJ/vmfS76XCz6ee+mcymlp+M+inJWk8VFgyq6FUF8e49nf8iYm75+UGxZR9m
+Lh6oU0xCFBOyCZuHxqhCxP2NQvPcor/QVQ//S/nKJtOl29naR31z1N15XXkuQVGc
+sX5QSbSQjySe55g+KWl4y00BhqzUCArponYKr++hwkrsKekGllrRxmm/3Fe+sVyC
+FxSVfNJtAO1qFau0ZrGHxWAY08SthO4aTF0gfZkOuTYOj2FjxZFP3bANBYZirm8w
+8OFm6NQqK8XTxyDhDqeGik5Y/41fN30SEp6Dy2TLWn2j1llJRgik748isNkhFvWH
+txhAGqrkA9mFZcNkrReWo4sZb3DqBlUy7m1rUogUrFpS5B7yRrM=
+=UpS7
 -----END PGP SIGNATURE-----
